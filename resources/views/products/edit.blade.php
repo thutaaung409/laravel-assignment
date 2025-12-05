@@ -27,25 +27,51 @@
         <button type="submit">Update</button>
     </form> --}}
 
+
+
+
     <div class="container mt-4">
-        <div class="card">
-            <div class="card-header">Edit Product</div>
+        <div class="card shadow-lg p-4">
+            <div class="card-header mb-4"><h3>Edit Product</h3></div>
             <form action="{{ route('products.update', $product->id) }}" method="POST">
                 @csrf
+                <div class="mb-3">
+                    <label class="form-label">Product Name</label>
+                    <input type="text" name="name" class="form-control" value="{{ $product->name }}" />
+                    @error('name')
+                        <div class="invalid-feedback d-block">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input type="number" name="price" class="form-control" value="{{ $product->price }}" />
+                    @error('price')
+                        <div class="invalid-feedback d-block">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
+                <div class="mb-2">
+                    <label class="form-label">Description</label>
+                    <textarea name="description" class="form-control" rows="3">{{ $product->description }}</textarea>
+                    @error('description')
+                        <div class="invalid-feedback d-block">
+                            {{ $message }}
+                        </div>
+                    @enderror
+                </div>
+
                 <div class="card-body">
-                    <label for="name" class="form-input-label mb-2">Name:</label>
-                    <input type="text" class="form-control" placeholder="Enter Product Name" name="name" value="{{ $product->name }}"/>
-                    <label for="price" class="form-input-label mb-2">Price:</label>
-                    <input type="number" class="form-control" placeholder="mmk" name="price" value="{{ $product->price }}"/>
-                    <div class="mb-2">
-                     <label for="description" class="form-label" class="ms-2">Description:</label>
-                    <textarea class="form-control" id="description" rows="3">{{ $product->description }}</textarea>
+                    <label for="image" class="form-input-label mb-2">Upload Image</label>
+                    <input type="file" class="form-control" name="image">
                 </div>
-                </div>
-                <div class="card-footer">
-                    <button type="submit" class="btn btn-outline-primary btn-sm me-2">Create</button>
-                    <a href="{{ route('products.index') }}" class="btn btn-outline-secondary btn-sm">Back</a>
-                </div>
+
+                <button type="submit" class="btn btn-outline-primary btn-sm me-2">Update</button>
+                <a href="{{ route('products.index') }}" class="btn btn-outline-secondary btn-sm">Back</a>
             </form>
         </div>
     </div>

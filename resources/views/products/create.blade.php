@@ -31,27 +31,52 @@
 
 
     <div class="container mt-4">
-        <div class="card">
-            <div class="card-header">Create New Product</div>
-            <form action="{{ route('products.store') }}" method="POST">
+        <div class= "card shadow-lg p-4">
+            <div class="card-header mb-4"><h3>+Create New Product</h3></div>
+            <form action="{{ route('products.store') }}" method="POST" enctype="multipart/form-data">
                 @csrf
-                <div class="card-body">
-                    <label for="name" class="form-input-label mb-2">Name:</label>
-                    <input type="text" class="form-control" placeholder="Enter Product Name" name="name"/>
-                    <label for="price" class="form-input-label mb-2">Price:</label>
-                    <input type="number" class="form-control" placeholder="mmk" name="price"/>
-                    <div class="mb-2">
-                     <label for="description" class="form-label" class="ms-2">Description:</label>
-                    <textarea class="form-control" id="description" rows="3"></textarea>
+
+                <div class="mb-3">
+                    <label class="form-label pl-4">Product Name</label>
+                    <input type="text" name="name" class="form-control @error('name') is-invalid @enderror"
+                        placeholder="Enter product name" value="{{ old('name') }}" />
+                    @error('name')
+                        <div class="invalid-feedback d-block">
+                            {{ $message }}
+                        </div>
+                    @enderror
                 </div>
-                </div>
-                <div class="card-footer">
-                    <button type="submit" class="btn btn-outline-primary btn-sm me-2">Create</button>
+
+                <div class="mb-3">
+                    <label class="form-label">Price</label>
+                    <input type="number" name="price" class="form-control @error('price') is-invalid @enderror"
+                        placeholder="Enter price" value="{{ old('price') }}" />
+                    @error('price')
+                        <div class="invalid-feedback d-block">
+                            {{ $message }}
+                        </div>
+                    @enderror
+
+                    <div class="mb-3">
+                        <label class="form-label">Description</label>
+                        <textarea name="description" class="form-control @error('description') is-invalid @enderror" rows="3"
+                            placeholder="Enter description" value="{{ old('description') }}"></textarea>
+                        @error('description')
+                            <div class="invalid-feedback d-block">
+                                {{ $message }}
+                            </div>
+                        @enderror
+                    </div>
+                    <div class="card-body">
+                        <label for="image" class="form-input-label mb-2">Product Image</label>
+                        <input type="file" class="form-control" name="image">
+                    </div>
+                    <button type="submit" class="btn btn-outline-primary btn-sm me-2">Create Product</button>
                     <a href="{{ route('products.index') }}" class="btn btn-outline-secondary btn-sm">Back</a>
-                </div>
             </form>
         </div>
     </div>
+
 
     <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.min.js" integrity="sha384-0pUGZvbkm6XF6gxjEnlmuGrJXVbNuzT9qBBavbLwCsOGabYfZo0T0to5eqruptLy" crossorigin="anonymous"></script>
 

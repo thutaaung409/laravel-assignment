@@ -24,7 +24,7 @@
 
     <div class="container mt-5">
     <div class="card shadow-lg p-4">
-        <h2 class="text-center mb-4"> Show Product Details</h2>
+        <div class="card-header mb-4"><h3>Show Product Details</h3></div>
 
         <table class="table table-bordered table-striped">
 
@@ -47,9 +47,7 @@
         </table>
 
         <div>
-            <a href="{{ route('products.index') }}" class="btn btn-secondary btn-sm mt-2">
-                Back to Products
-            </a>
+            <a href="{{ route('products.index') }}" class="btn btn-outline-secondary btn-sm">Back</a>
         </div>
 
     </div>
