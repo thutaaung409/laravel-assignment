@@ -2,7 +2,10 @@
 use App\Http\Controllers\ArticleController;
 use App\Http\Controllers\CategoryController;
 use App\Http\Controllers\ProductController;
+use App\Http\Controllers\UserController;
 use App\Models\Category;
+use App\Models\Product;
+use App\Models\User;
 use Illuminate\Support\Facades\Route;
 use Illuminate\View\View;
 
@@ -57,11 +60,8 @@ Route::prefix('/backend')->group(function(){
 
 Route::get('/articles',[ArticleController::class,'index']);
 
+//categories route
 Route::get('/categories', [CategoryController::class, 'index'])->name('categories.index');
-
-
-
-
 Route::get('/categories/{id}/edit',[CategoryController::class,'edit'])->name('categories.edit');
 Route::post('categories/{id}/update',[CategoryController::class,'update'])->name('categories.update');
 Route::get('/categories/create', [CategoryController::class, 'create'])->name('categories.create');
@@ -69,11 +69,7 @@ Route::post('/categories/store', [CategoryController::class, 'store'])->name('ca
 Route::post('/categories/{id}/delete', [CategoryController::class, 'delete'])->name('categories.delete');
 
 
-
-
-
-
-
+//products route
 Route::get('/products', [ProductController::class, 'index'])->name('products.index');
 Route::get('products/create', [ProductController::class, 'create'])->name('products.create');
 Route::post('/products/store', [ProductController::class, 'store'])->name('products.store');
@@ -81,4 +77,17 @@ Route::get('/products/{id}/edit', [ProductController::class, 'edit'])->name('pro
 Route::get('/products/{id}', [ProductController::class, 'show'])->name('products.show');
 Route::post('/products/{id}/update', [ProductController::class, 'update'])->name('products.update');
 Route::post('/products/{id}', [ProductController::class, 'delete'])->name('products.delete');
+
+//users route
+
+Route::get('/users', [UserController::class, 'index'])->name('users.index');
+Route::get('users/create', [UserController::class, 'create'])->name('users.create');
+Route::post('/users/store', [UserController::class, 'store'])->name('users.store');
+Route::get('/users/{id}/edit', [UserController::class, 'edit'])->name('users.edit');
+Route::get('/users/{id}', [UserController::class, 'show'])->name('users.show');
+Route::post('/users/{id}/update', [UserController::class, 'update'])->name('users.update');
+Route::post('/users/{id}', [UserController::class, 'delete'])->name('users.delete');
+
+
+
 

@@ -50,11 +50,6 @@ class ProductController extends Controller
 
     public function store(Request $request)
     {
-        // Product::create([
-        //     'name' => $request->name,
-        //     'price' => $request->price,
-        //     'description' => $request->description,
-        // ]);
 
         $data=$request->validate([
             'name'=>'required|string',

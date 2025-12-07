@@ -10,26 +10,7 @@
 
 </head>
 
-
 <body>
-    {{-- <form action="{{ route('products.update', $product->id) }}" method="POST">
-        @csrf
-
-        <label>Name:</label>
-        <input type="text" name="name" value="{{ $product->name }}">
-
-        <label>Price:</label>
-        <input type="number" name="price" value="{{ $product->price }}">
-
-        <label>Description:</label>
-        <textarea name="description">{{ $product->description }}</textarea>
-
-        <button type="submit">Update</button>
-    </form> --}}
-
-
-
-
     <div class="container mt-4">
         <div class="card shadow-lg p-4">
             <div class="card-header mb-4"><h3>Edit Product</h3></div>

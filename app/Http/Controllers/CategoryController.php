@@ -7,20 +7,19 @@ use App\Http\Controllers\Controller;
 use App\Models\Category;
 use Illuminate\Http\Request;
 use Illuminate\View\View;
+use App\Repositories\Category\CategoryRepositoryInterface;
 
 class CategoryController extends Controller
 {
+    protected $categRespository;
+    public function __construct(CategoryRepositoryInterface $categoryRepository){
+$this->categoryRepository = $categoryRepository;
+    }
     public function index()
     {
-        // $categories = [
-        //     ['id' => 1, 'name' => 'Electronics'],
-        //     ['id' => 2, 'name' => 'Fashion'],
-        //     ['id' => 3, 'name' => 'Furniture'],
-        // ];
+        $data =$this->categoryRepository->index();
 
-        // return view('categories.index', compact('categories'));
-
-        $data = Category::get();
+        // $data = Category::get();
 
         return view('categories.index',compact('data'));
     }
@@ -56,7 +55,8 @@ class CategoryController extends Controller
         $request->image->move(public_path('categoryImages'), $imageName);
         $data = array_merge($data, ['image' => $imageName]);
     }
-    Category::create($data);
+    $this->categoryRepository->store($data);
+    // Category::create($data);
     return redirect()->route('categories.index');
 }
 
